@@ -10,10 +10,16 @@ pipeline {
                 }
             }
             steps {
+                withCredentials([
+                    file(
+                        credentialsId: 'fortinet-ca',
+                        variable: 'CA_CERT'
+                    )
+                ]) {
                 sh '''
                     set - e
-                    
-                    export NODE_EXTRA_CA_CERTS="$WORKSPACE/dind/fortinet-corporate-certificate.crt"
+
+                    export NODE_EXTRA_CA_CERTS="$CA_CERT"
 
                     ls -la
                     node --version
@@ -24,6 +30,7 @@ pipeline {
                     npm run build
                     ls -la
                 '''
+                }
             }
         }
     }
