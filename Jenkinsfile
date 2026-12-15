@@ -14,6 +14,8 @@ pipeline {
                     ls -la
                     node --version
                     npm --version
+                    npm install -g npm@10.5.2
+                    npm cache clean --force
                     npm ci
                     npm run build
                     ls -la
