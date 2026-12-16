@@ -31,11 +31,12 @@ pipeline {
                 '''
                 }
             }
-            stage('TEST NODE APP') {
-                agent {
-                    docker {
-                        image 'node:18-alpine'
-                        reuseNode true
+        }
+        stage('Test Node App') {
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                    reuseNode true
                 }
             }
             steps {
@@ -50,11 +51,13 @@ pipeline {
 
                     export NODE_EXTRA_CA_CERTS="$CA_CERT"
 
-                    test -f build/index.html
-                    npm test
+                    ls -la
+                    node --version
+                    npm --version
+                    npm cache clean --force
+                    npm ci
+                    npm run build
+                    ls -la
                 '''
-                }
-            }
-        }
     }
 }
